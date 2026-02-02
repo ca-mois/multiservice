@@ -1,0 +1,254 @@
+{
+  "$schema": "http://json-schema.org/draft-04/schema#",
+  "type": "object",
+  "properties": {
+    "faas_config": {
+      "type": "object",
+      "properties": {
+        "service_ids": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "num_server": {
+          "type": "integer"
+        },
+        "server_cap": {
+          "type": "object",
+          "properties": {
+            "cpu": {
+              "type": "integer"
+            },
+            "ram": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "cpu",
+            "ram"
+          ]
+        },
+        "start_day": {
+          "type": "integer"
+        },
+        "load_balancer": {
+          "type": "string"
+        },
+        "poll_config": {
+          "type": "object",
+          "properties": {
+            "poll_interval": {
+              "type": "number"
+            },
+            "max_poll_attempts": {
+              "type": "integer"
+            }
+          },
+          "required": [
+            "poll_interval",
+            "max_poll_attempts"
+          ]
+        },
+        "reconcile_interval": {
+          "type": "integer"
+        },
+        "scaler_config": {
+          "type": "object",
+          "properties": {
+            "scale_by_requests": {
+              "type": "boolean"
+            },
+            "scale_by_average_requests_per_replica": {
+              "type": "boolean"
+            },
+            "scale_by_queue_requests_per_replica": {
+              "type": "boolean"
+            },
+            "scale_by_lstm": {
+              "type": "boolean"
+            },
+            "auto_unload": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "scale_by_requests",
+            "scale_by_average_requests_per_replica",
+            "scale_by_queue_requests_per_replica",
+            "scale_by_lstm",
+            "auto_unload"
+          ]
+        },
+        "traffic_factor": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "service_ids",
+        "num_server",
+        "server_cap",
+        "start_day",
+        "load_balancer",
+        "poll_config",
+        "reconcile_interval",
+        "scaler_config",
+        "traffic_factor"
+      ]
+    },
+    "gym_config": {
+      "type": "object",
+      "properties": {
+        "step_size": {
+          "type": "integer"
+        },
+        "power_factor": {
+          "type": "number"
+        },
+        "ram_factor": {
+          "type": "number"
+        },
+        "stacked_frames": {
+          "type": "integer"
+        },
+        "obs_keys": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      },
+      "required": [
+        "step_size",
+        "power_factor",
+        "ram_factor",
+        "stacked_frames",
+        "obs_keys"
+      ]
+    },
+    "training_config": {
+      "type": "object",
+      "properties": {
+        "n_envs_train": {
+          "type": "integer"
+        },
+        "n_steps": {
+          "type": "integer"
+        },
+        "device": {
+          "type": "string"
+        },
+        "log_interval": {
+          "type": "integer"
+        },
+        "training_days": {
+          "type": "integer"
+        },
+        "tensorboard_log": {
+          "type": "string"
+        },
+        "model_path": {
+          "type": "string"
+        },
+        "batch_size": {
+          "type": "integer"
+        },
+        "gae_lambda": {
+          "type": "number"
+        },
+        "gamma": {
+          "type": "number"
+        },
+        "ent_coef": {
+          "type": "number"
+        },
+        "vf_coef": {
+          "type": "number"
+        },
+        "learning_rate": {
+          "type": "number"
+        },
+        "clip_range": {
+          "type": "number"
+        },
+        "n_epochs": {
+          "type": "integer"
+        },
+        "normalize_advantages": {
+          "type": "boolean"
+        },
+        "gym_time_limit": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "n_envs_train",
+        "n_steps",
+        "device",
+        "log_interval",
+        "training_days",
+        "tensorboard_log",
+        "model_path",
+        "batch_size",
+        "gae_lambda",
+        "gamma",
+        "ent_coef",
+        "vf_coef",
+        "learning_rate",
+        "clip_range",
+        "n_epochs",
+        "normalize_advantages",
+        "gym_time_limit"
+      ]
+    },
+    "eval_config": {
+      "type": "object",
+      "properties": {
+        "n_envs_eval": {
+          "type": "integer"
+        },
+        "n_eval_episodes": {
+          "type": "integer"
+        },
+        "deterministic": {
+          "type": "boolean"
+        },
+        "model_path": {
+          "type": "string"
+        },
+        "device": {
+          "type": "string"
+        },
+        "gym_time_limit": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "n_envs_eval",
+        "n_eval_episodes",
+        "deterministic",
+        "model_path",
+        "device",
+        "gym_time_limit"
+      ]
+    },
+    "plot_config": {
+      "type": "object",
+      "properties": {
+        "window_size": {
+          "type": "integer"
+        },
+        "result_path": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "window_size",
+        "result_path"
+      ]
+    }
+  },
+  "required": [
+    "faas_config",
+    "gym_config",
+    "training_config",
+    "eval_config",
+    "plot_config"
+  ]
+}

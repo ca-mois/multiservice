@@ -1,0 +1,124 @@
+{
+  "$schema": "http://json-schema.org/draft-04/schema#",
+  "type": "object",
+  "patternProperties": {
+    "^[A-Za-z0-9_-]+$": {
+      "type": "object",
+      "properties": {
+        "invocation_profile": {
+          "type": "object",
+          "properties": {
+            "type": { "type": "string" },
+            "value": { "type": ["string", "integer", "number"] }
+          },
+          "required": ["type", "value"]
+        },
+        "exec_time_profile": {
+          "type": "object",
+          "properties": {
+            "type": { "type": "string" },
+            "value": { "type": ["integer", "number", "string"] }
+          },
+          "required": ["type", "value"]
+        },
+        "resources": {
+          "type": "object",
+          "properties": {
+            "cpu": { "type": "string" },
+            "ram": { "type": "string" }
+          },
+          "required": ["cpu", "ram"]
+        },
+        "image_size": { "type": "string" },
+        "request_profit": { "type": "integer" },
+        "num_workers": { "type": "integer" },
+        "scale_min": { "type": "integer" },
+        "scale_max": { "type": "integer" },
+        "rps_threshold": { "type": "number" },
+        "alert_window": { "type": "integer" },
+        "rps_threshold_duration": { "type": "integer" },
+        "target_average_utilization": { "type": "number" },
+        "target_average_rps": { "type": "integer" },
+        "target_queue_length": { "type": "integer" },
+        "target_average_rps_threshold": { "type": "number" },
+        "unload_alert_window": { "type": "integer" },
+        "unload_threshold_duration": { "type": "integer" },
+        "idle_threshold_duration": { "type": "integer" },
+        "lstm_factor": { "type": "integer" },
+        "lstm_predicted_value": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "properties": {
+                "file": {
+                    "type": "string"
+                },
+                "traffic_factor": {
+                    "type": "number"
+                },
+                "time_interval": {
+                    "type": "integer"
+                }
+                },
+                "required": ["file", "traffic_factor", "time_interval"]
+            }
+        },
+        "state_resource_usage": {
+          "type": "object",
+          "properties": {
+            "NULL":            { "$ref": "#/definitions/stateUsage" },
+            "SUSPENDING":      { "$ref": "#/definitions/stateUsage" },
+            "STARTING":        { "$ref": "#/definitions/stateUsage" },
+            "UNLOADED_MODEL":  { "$ref": "#/definitions/stateUsage" },
+            "LOADING_MODEL":   { "$ref": "#/definitions/stateUsage" },
+            "UNLOADING_MODEL": { "$ref": "#/definitions/stateUsage" },
+            "LOADED_MODEL":    { "$ref": "#/definitions/stateUsage" },
+            "ACTIVING":        { "$ref": "#/definitions/stateUsage" }
+          },
+          "required": [
+            "NULL","SUSPENDING","STARTING","UNLOADED_MODEL",
+            "LOADING_MODEL","UNLOADING_MODEL","LOADED_MODEL","ACTIVING"
+          ]
+        }
+      },
+      "required": [
+        "invocation_profile",
+        "exec_time_profile",
+        "resources",
+        "image_size",
+        "request_profit",
+        "num_workers",
+        "scale_min",
+        "scale_max",
+        "rps_threshold",
+        "alert_window",
+        "rps_threshold_duration",
+        "target_average_utilization",
+        "target_average_rps",
+        "target_queue_length",
+        "target_average_rps_threshold",
+        "unload_alert_window",
+        "unload_threshold_duration",
+        "idle_threshold_duration",
+        "lstm_factor",
+        "lstm_predicted_value",
+        "state_resource_usage"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "definitions": {
+    "stateUsage": {
+      "type": "object",
+      "properties": {
+        "time": { "type": "number" },
+        "ram": { "type": "string" },
+        "cpu": { "type": "integer" },
+        "gpu": { "type": "number" },
+        "disk": { "type": "string" },
+        "network": { "type": "string" }
+      },
+      "required": ["time","ram","cpu","gpu","disk","network"]
+    }
+  }
+}

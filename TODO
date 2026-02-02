@@ -1,0 +1,8 @@
+- Remove mutiple services in code: Done
+- Allow choose serivces when run: Done
+- Move parse config logic to main: Doing
+    - Need continue in ksim envs
+- Optimize running options
+- Allow change type of observation space and action space
+- Improve LSTM: pre-compute values
+- Allow stacked obs

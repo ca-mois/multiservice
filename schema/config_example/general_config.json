@@ -1,0 +1,60 @@
+{
+    "faas_config": {
+        "service_ids": ["f9ed61a0d87e9801"],
+        "num_server": 10,
+        "server_cap": {"cpu": 8000, "ram": "8Gi"},
+        "start_day": 0,
+        "load_balancer": "round robin",
+        "poll_config": {
+            "poll_interval": 0.5,
+            "max_poll_attempts": 9
+        },
+        "reconcile_interval": 30,
+        "scaler_config": {
+            "scale_by_requests": false,
+            "scale_by_average_requests_per_replica": false,
+            "scale_by_queue_requests_per_replica": false,
+            "scale_by_lstm": true,
+            "auto_unload": true
+        },
+        "traffic_factor": 1
+    },
+    "gym_config": {
+        "step_size": 300,
+        "power_factor": 0.0,
+        "ram_factor": 2000.0,
+        "stacked_frames": 5,
+        "obs_keys": ["container_state", "arrival_rate"]
+    },
+    "training_config": {
+        "n_envs_train": 12,
+        "n_steps": 1024,
+        "device": "cpu",
+        "log_interval": 1,
+        "training_days": 4200,
+        "tensorboard_log": "./ksim_tensorboard/",
+        "model_path": "",
+        "batch_size": 2048,
+        "gae_lambda": 0.95,
+        "gamma": 0.99,
+        "ent_coef": 0.01,
+        "vf_coef": 0.5,
+        "learning_rate": 0.0007,
+        "clip_range": 0.2,
+        "n_epochs": 10,
+        "normalize_advantages": true,
+        "gym_time_limit": 7
+    },
+    "eval_config": {
+        "n_envs_eval": 1,
+        "n_eval_episodes": 1,
+        "deterministic": true,
+        "model_path": "",
+        "device": "cpu",
+        "gym_time_limit": 14
+    },
+    "plot_config": {
+        "window_size": 1,
+        "result_path": "logs/eval_KsimEnv-V1_A2C_250923235343"
+    }
+}
